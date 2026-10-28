@@ -1,0 +1,9 @@
+Initial release of Shorts Blocker Kids.
+
+- Parent PIN setup and protected app selection.
+- Accessibility disclosure, consent and short-video blocking.
+- Temporary access for 15, 30 or 60 minutes.
+- Optional Device Admin tamper protection.
+- English, German and Ukrainian interface.
+- Google Play subscription integration.
+

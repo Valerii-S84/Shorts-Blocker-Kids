@@ -1,0 +1,33 @@
+TITLE
+Shorts Blocker Kids
+
+SHORT DESCRIPTION
+Parent PIN controls for short-video feeds on your child's Android phone.
+
+FULL DESCRIPTION
+Shorts Blocker Kids helps parents manage access to supported short-video feeds on a child's Android phone.
+
+Protect against YouTube Shorts while keeping ordinary YouTube videos and other non-target screens available. A parent PIN is used for protection settings and temporary access, not for watching ordinary videos.
+
+PARENT CONTROLS
+- Choose which supported apps to protect.
+- Show a blocking screen when a protected short-video surface is detected.
+- Use your parent PIN to allow short videos for 15, 30 or 60 minutes.
+- Turn protection on or off through the parent controls.
+- See the current setup and protection status on the dashboard.
+- Choose English, German or Ukrainian.
+
+HOW PROTECTION WORKS
+Shorts Blocker Kids uses Android AccessibilityService to inspect the active supported app's interface locally and identify protected short-video surfaces. It shows a separate disclosure before asking you to enable the service. Protection works while it is enabled and the Accessibility service is active. Turning off that permission or removing the app stops blocking. App interface changes can affect detection.
+
+Optional Device Admin tamper protection has a separate disclosure and Android confirmation. While enabled, it can make uninstalling the app harder. It does not replace the Accessibility permission.
+
+PRIVACY
+No Shorts Blocker Kids account is required. Protection settings and parent PIN metadata stay on the phone. The app has no ads, analytics or cloud activity history. It does not collect a child's watch history, video titles, messages, audio or screen recordings. Google Play processes subscription purchases; the app stores local subscription access state.
+
+FREE TEST AND SUBSCRIPTION
+The app provides a 20-day free test starting with the first successful protection activation. Continued protection after that period requires a monthly Google Play subscription. The price and auto-renewal terms are shown before purchase. Manage or cancel your subscription in Google Play.
+
+Privacy policy: https://shortsblockerkids.de/privacy
+Support: https://shortsblockerkids.de/support
+

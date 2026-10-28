@@ -1,0 +1,32 @@
+NO APP ACCOUNT OR OWNER CREDENTIALS REQUIRED
+Shorts Blocker Kids has no username/password account system. Reviewers create their own local parent PIN. Do not use or request the owner's private PIN.
+
+CORE FEATURE REVIEW
+1. Install the submitted build through Google Play on a compatible Android phone.
+2. Open Shorts Blocker Kids. On a fresh installation, create a non-weak 4-6 digit parent PIN and confirm it. Keep this reviewer-created PIN for the review session.
+3. Choose the protected apps. YouTube can be used to review the core blocking feature.
+4. Read the full Accessibility disclosure. Select Not now to check refusal, then reopen the setup/disclosure.
+5. Select I agree and continue, open Android Accessibility settings, and enable Shorts Blocker Kids Protection.
+6. Return to the app and confirm the dashboard shows active protection.
+7. Open a normal YouTube video. It should remain available without a parent PIN.
+8. Open YouTube Shorts. The blocking overlay should appear.
+9. Select Close video to leave the blocked video.
+10. Reopen Shorts, select Enter PIN, enter the PIN created in step 2, and choose a 15, 30 or 60 minute temporary allowance.
+
+TikTok short-video feed, Instagram Reels and Facebook Reels have app selections for the supported packages listed in the Accessibility declaration. Their own installed apps, account availability and supported interfaces are needed to review those surfaces. The supplied demo shows YouTube only.
+
+FREE TEST
+The app's local free test lasts 20 days from the first successful protection activation. It is separate from Google Play subscription offers. A subscription purchase is not needed to inspect core protection during an active free test. The dashboard shows the access state.
+
+SUBSCRIPTION FLOW PREREQUISITES
+Subscription testing requires Google Play, a Play-installed build, an active monthly subscription product shorts_blocker_kids_monthly with an available base plan and country/price configuration. Developer-run test purchases require a Play license tester who has opted into the same testing track. The purchase sheet must use the intended tester account. A sideloaded APK is not evidence of Play Billing operation.
+
+If access beyond an expired free test is needed for review, the developer must arrange appropriate Play review/test access before submission. No private owner PIN, hidden credentials or external payment route is provided.
+
+OPTIONAL TAMPER PROTECTION
+On the dashboard, open Tamper Protection, read its separate disclosure and continue to the Android Device Admin confirmation. This optional feature is not required for the YouTube core demonstration.
+
+SUPPORT
+https://shortsblockerkids.de/support
+svalerii535@gmail.com
+

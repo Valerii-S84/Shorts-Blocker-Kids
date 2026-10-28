@@ -1,0 +1,108 @@
+{
+  "prepared_on": "2026-10-17",
+  "purpose": "Local copy-ready Google Play review text drafts; no submission or approval claimed.",
+  "official_sources": [
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/10964491?hl=en",
+      "checked_on": "2026-10-17",
+      "supports": [
+        "Non-accessibility-tool declaration",
+        "Required disclosure, refusal/retrigger, consent/permission and core-feature video scenes"
+      ],
+      "notes": "The page does not prescribe fresh installation, a specific video host, exact duration or codec. Unlisted YouTube and anonymous playback are kit recommendations."
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/9866151?hl=en",
+      "checked_on": "2026-10-17",
+      "supports": [
+        "Store asset formats and dimensions",
+        "Optional store preview video is distinct from declaration demo"
+      ]
+    }
+  ],
+  "local_sources": [
+    {
+      "path": "docs/SHORTS_BLOCKER_PLAY_POLICY_PACKAGE.md",
+      "sections": [
+        "Current Release Behavior",
+        "Play Accessibility Declaration Draft",
+        "Review Demo Video Script",
+        "Data Safety Draft",
+        "Privacy Policy Draft"
+      ],
+      "supports": [
+        "Four supported package selections",
+        "Local interface processing",
+        "No app account, ads or analytics",
+        "Parent PIN and temporary allow",
+        "Publisher/privacy/support draft"
+      ]
+    },
+    {
+      "path": "docs/SHORTS_BLOCKER_PLAY_CONSOLE_PREPARATION_PACKAGE.md",
+      "sections": [
+        "Store Listing",
+        "App Access And Tester Instructions"
+      ],
+      "notes": "Behavior/copy reused; stale 0.1.0/local FAIL and old Exit label are superseded or corrected. Audience/IARC answers are not assumed."
+    },
+    {
+      "path": "docs/SHORTS_BLOCKER_PLAY_BILLING_INTERNAL_TEST_RUNBOOK.md",
+      "sections": [
+        "Play Console Setup Checklist",
+        "Device Setup Checklist",
+        "BIL-01 through BIL-12"
+      ],
+      "supports": [
+        "Active monthly product/base plan",
+        "Play-installed build",
+        "License tester and track opt-in prerequisites"
+      ]
+    },
+    {
+      "path": "app/src/main/java/com/shortsblockerkids/domain/entitlement/FreeTestPolicy.kt",
+      "supports": [
+        "20-day default free-test duration"
+      ]
+    },
+    {
+      "path": "app/src/main/java/com/shortsblockerkids/application/protection/RecordSuccessfulProtectionActivationUseCase.kt",
+      "supports": [
+        "One-time start after successful protection activation"
+      ]
+    },
+    {
+      "path": "docs/SHORTS_BLOCKER_AAB_RELEASE_READINESS.md",
+      "sections": [
+        "Release Freeze 1.0.0 - 16 October 2026"
+      ],
+      "release": {
+        "package": "com.shortsblockerkids",
+        "version_name": "1.0.0",
+        "version_code": 1,
+        "aab_sha256": "9D330C386C687DE9D17F42E1A26938C815216948572737266DC17F4D3363CD88"
+      },
+      "notes": "Current freeze supersedes historical local FAIL evidence; overall readiness is PARTIAL pending external Play gates."
+    }
+  ],
+  "demonstration_scope": {
+    "core_feature": "YouTube Shorts and ordinary YouTube video access",
+    "other_apps_not_demonstrated": [
+      "TikTok",
+      "Instagram",
+      "Facebook"
+    ],
+    "notes": "This is copy scope; root-owned recording and manifest establish actual video contents."
+  },
+  "unresolved_owner_inputs": [
+    "Target audience/Families",
+    "IARC",
+    "Final Data Safety and SDK handling",
+    "Public privacy/support availability and publisher details",
+    "Final video URL",
+    "Play Billing/reviewer access",
+    "Play artifact acceptance and account-specific production readiness",
+    "Final form submission/rollout authorization"
+  ]
+}
+

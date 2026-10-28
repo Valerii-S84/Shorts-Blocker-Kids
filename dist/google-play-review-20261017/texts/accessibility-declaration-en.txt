@@ -1,0 +1,32 @@
+ACCESSIBILITY TOOL
+No. Shorts Blocker Kids is a parental digital wellbeing app, not a disability support tool. It must not be declared with isAccessibilityTool=true.
+
+PURPOSE
+App functionality.
+
+CORE FEATURE
+Shorts Blocker Kids uses Android AccessibilityService to identify supported short-video surfaces while the corresponding app is active:
+- YouTube Shorts: com.google.android.youtube
+- TikTok short-video feed: com.zhiliaoapp.musically
+- Instagram Reels: com.instagram.android
+- Facebook Reels: com.facebook.katana
+
+When protection is enabled and a protected short-video surface is detected, the app displays a blocking overlay. Ordinary videos and other non-target screens are intended to remain available. A parent PIN is required to change protection or grant temporary short-video access for 15, 30 or 60 minutes.
+
+TikTok regional package com.ss.android.ugc.trill, Facebook Lite, Instagram Lite, YouTube TV and YouTube Music are not supported.
+
+WHY ACCESSIBILITYSERVICE IS NEEDED
+Android does not provide an ordinary app API that identifies these short-video screens across the supported third-party apps. AccessibilityService lets the app inspect the active supported interface locally, detect the protected surface and display the blocking overlay.
+
+DATA ACCESS, COLLECTION AND SHARING THROUGH ACCESSIBILITYSERVICE
+The service accesses visible interface state for local detection. The app does not collect or share personal or sensitive data through AccessibilityService. It does not store or transmit child activity, watch history, video titles, URLs, account names, comments, messages, raw Accessibility tree dumps, audio or screen recordings. Google Play Billing handles subscription purchases separately; the app keeps local subscription access state.
+
+DISCLOSURE AND CONSENT
+The app provides a separate in-app Accessibility disclosure explaining the local interface access and its use. The user may decline. Android Accessibility settings are opened after affirmative consent, and the user grants the service permission in Android.
+
+DEMONSTRATION SCOPE
+The accompanying demo presents YouTube Shorts as the core feature, including ordinary YouTube video access. It does not present TikTok, Instagram or Facebook as demonstrated or independently verified on the recording device.
+
+VIDEO URL
+Enter the final reviewer-accessible demo URL in the Play Console declaration field after upload and an anonymous access check.
+

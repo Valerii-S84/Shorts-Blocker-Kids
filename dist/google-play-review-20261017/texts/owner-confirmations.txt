@@ -1,0 +1,27 @@
+OWNER INPUTS REQUIRED BEFORE SUBMISSION
+Prepared 2026-10-17. These files are drafts for review and copy/paste. No form submission, policy approval, purchase, upload or publication is claimed.
+
+1. TARGET AUDIENCE AND FAMILIES
+Confirm the actual target age groups and parent-facing positioning. Do not reuse an unapproved historical 18+ answer automatically. Confirm whether any selected under-13 audience creates Families obligations and review the applicable SDK/data disclosures.
+
+2. CONTENT RATING
+Complete the current IARC questionnaire using the actual app behavior. Do not invent a rating or treat this kit as an IARC certificate.
+
+3. DATA SAFETY AND SDK HANDLING
+Confirm the final uploaded artifact, merged manifest, Google Play Billing SDK/version and all third-party handling against the current Data Safety questions. The local draft distinguishes local Accessibility processing from Google Play purchase processing. Do not automatically answer every data category No without this check. Recheck if any analytics, crash reporting, support collection or new network behavior is added.
+
+4. PRIVACY, SUPPORT AND PUBLISHER
+Confirm that https://shortsblockerkids.de/privacy and https://shortsblockerkids.de/support are publicly accessible and match the uploaded build and current publisher details. Existing documentation names Valerii Serputko and svalerii535@gmail.com; confirm these are the intended public details.
+
+5. VIDEO HOSTING URL
+The final demo URL remains pending until upload. Confirm the video can be watched without account access or permission requests. The demo presents YouTube; do not claim recorded or independent device verification of TikTok, Instagram or Facebook.
+
+6. BILLING AND REVIEW ACCESS
+Confirm Play App Signing/upload-key acceptance, internal-track availability, the active shorts_blocker_kids_monthly base plan, countries/prices, intended test accounts and review access. Play-installed purchase lifecycle checks remain separate from this video. Do not make a real purchase merely to complete this kit.
+
+7. RELEASE AND PRODUCTION READINESS
+The 16 October 2026 Release Freeze 1.0.0 record supersedes older local FAIL summaries. It records passed local gates and a PARTIAL overall state pending external Play gates. Confirm the exact AAB provenance, allowed release track, any account-specific testing/production-access requirements and the desired rollout. This kit and the YouTube demo do not establish completion of the full physical device/social-app/Billing acceptance matrix or Google approval.
+
+8. FINAL CONSOLE ACTIONS
+Review and submit the store listing, Accessibility declaration, App access, audience, IARC and Data Safety answers. Confirm final video URL and public privacy URL. Submission or publication requires the owner's authorized Console action or an explicitly authorized agent action with the appropriate access.
+

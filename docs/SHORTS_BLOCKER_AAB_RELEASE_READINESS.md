@@ -2,6 +2,18 @@
 
 Status: PARTIAL for release freeze 1.0.0. Local release gates and targeted instrumented regressions passed; the applicable external Play gates still need confirmation. The signed AAB is prepared for Play review, not certified as accepted by Play.
 
+## Release Handoff — 17 October 2026
+
+This section updates the external preparation status without replacing the dated technical freeze below.
+
+- The owner confirmed in the release handoff that the phone check is complete, the demo video has been created and the public website has been updated. These are owner-reported results; no repeat device test, video review or website deployment was performed in this handoff.
+- The existing `app/build/outputs/bundle/release/app-release.aab` matches the SHA-256 recorded in the 1.0.0 freeze below. Reuse this candidate for the next upload; this handoff does not require a rebuild or repeated local test suite.
+- The next execution step is to open the app in Play Console, inspect the existing internal-testing release and upload-key/App Signing state, then upload this candidate if it has not already been accepted. If versionCode `1` is already occupied, inspect that release before proposing any version change.
+- Required handoff inputs: the app's Play Console URL or an accessible signed-in app page, and the hosted demo video URL. Video creation is complete per the owner; hosting and declaration submission are not established by that statement.
+- Continue the existing [Console preparation package](SHORTS_BLOCKER_PLAY_CONSOLE_PREPARATION_PACKAGE.md) and [Billing configuration](SHORTS_BLOCKER_PLAY_CONSOLE_BILLING_CONFIG.md): inspect/configure `shorts_blocker_kids_monthly`, license testers and the internal-testing track, then use the existing [Play-installed Billing runbook](SHORTS_BLOCKER_PLAY_BILLING_INTERNAL_TEST_RUNBOOK.md).
+- The owner's phone-check confirmation does not establish completion of the full device matrix or Play-installed Billing scenarios. Play upload acceptance, Console declarations, subscription configuration and account-specific production access remain unverified until actual Console/test evidence is recorded.
+- No Play Console changes, upload, release submission or production publication were performed in this handoff.
+
 ## Release Freeze 1.0.0 — 16 October 2026
 
 This section owns the current freeze result. Earlier candidate versions, hashes and dated test results below remain historical evidence.
