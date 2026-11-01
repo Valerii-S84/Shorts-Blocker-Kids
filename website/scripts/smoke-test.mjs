@@ -54,6 +54,7 @@ async function assertHtmlInvariants() {
     assertIncludes(content, "svalerii535@gmail.com", relativePath);
     assertIncludes(content, "Valerii Serputko", relativePath);
     assertIncludes(content, "Coming soon on Google Play", relativePath);
+    assertIncludes(content, 'data-website-id="4ff07abe-2e09-47e5-8680-87d52fb48cd1"', relativePath);
     forbiddenPatterns.forEach((pattern) => {
       if (pattern.test(content)) {
         throw new Error(`Forbidden pattern ${pattern} in ${relativePath}`);
@@ -65,7 +66,8 @@ async function assertHtmlInvariants() {
 async function assertPrivacyPolicyInvariants() {
   const relativePath = "privacy/index.html";
   const content = await fs.readFile(path.join(distDir, relativePath), "utf8");
-  assertIncludes(content, "Last updated: July 17, 2026", relativePath);
+  assertIncludes(content, "Last updated: November 1, 2026", relativePath);
+  assertIncludes(content, "Website Statistics", relativePath);
   assertIncludes(content, "Device Admin Tamper Protection", relativePath);
 }
 

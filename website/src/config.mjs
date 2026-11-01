@@ -4,6 +4,7 @@ export const siteConfig = {
   publisher: "Valerii Serputko",
   contactEmail: "svalerii535@gmail.com",
   lastUpdated: "July 17, 2026",
+  privacyLastUpdated: "November 1, 2026",
   playStoreUrl: "",
   betaTestingUrl: "",
   releaseState: "coming-soon",

@@ -12,7 +12,7 @@ export function renderPrivacyPage() {
     ${sectionEyebrow("Privacy")}
     <h1>Privacy Policy</h1>
     <p class="lead">This Privacy Policy explains how ${siteConfig.appName} handles data in the Android app, website, and Google Play subscription flow.</p>
-    <p class="muted">Last updated: ${siteConfig.lastUpdated}</p>
+    <p class="muted">Last updated: ${siteConfig.privacyLastUpdated}</p>
   </div>
 </section>
 <section class="legal-section">
@@ -25,6 +25,7 @@ export function renderPrivacyPage() {
     ${accessibilitySection()}
     ${tamperProtectionSection()}
     ${billingSection()}
+    ${websiteStatisticsSection()}
     ${childrenSection()}
     ${sharingSection()}
     ${retentionSection()}
@@ -63,6 +64,7 @@ function privacyToc() {
     ["AccessibilityService Use", "#accessibility"],
     ["Device Admin", "#tamper-protection"],
     ["Billing", "#billing"],
+    ["Website Statistics", "#website-statistics"],
     ["Contact", "#contact"],
   ];
 
@@ -128,6 +130,14 @@ function billingSection() {
 <p>Subscriptions are handled through Google Play Billing. Google Play may process payment and subscription data under Google's own terms and privacy rules.</p>
 <p>The app does not store payment card data, billing addresses, bank details, or payment account credentials.</p>
 <p>The app reads subscription purchases through Google Play Billing and stores the resulting access state locally. It does not send child data or supported app activity to a billing server.</p>`;
+}
+
+function websiteStatisticsSection() {
+  return `<h2 id="website-statistics">Website Statistics</h2>
+<p>This section applies to this website only, not to the Android app. To understand how the website is used, we use Umami, an open-source web analytics tool. Umami is self-hosted by the publisher at stats.deutschmit.de on our own server, rented from Hetzner Online GmbH in Germany. The data is not shared with the Umami developers or other third parties for their own purposes.</p>
+<p>When you open a page, the following information is processed: page address and title, referring page, browser, operating system, device type, screen size, language, and approximate location (country, region, city) derived from your IP address. Your IP address itself is not stored. Visits are counted with a pseudonymous identifier calculated as a one-way hash.</p>
+<p>Umami does not set cookies and does not track you across other websites. We use the statistics only in aggregated form, for example page views and visitor counts. Statistics are kept until the publisher deletes them.</p>
+<p>Legal basis: Art. 6(1)(f) GDPR (DSGVO), our legitimate interest in understanding and improving the website. You can object at any time by contacting <a href="mailto:${siteConfig.contactEmail}">${siteConfig.contactEmail}</a> or by blocking scripts from stats.deutschmit.de in your browser.</p>`;
 }
 
 function childrenSection() {

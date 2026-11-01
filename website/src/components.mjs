@@ -52,6 +52,7 @@ export function pageLayout({ title, description, path, activePath, body, jsonLd 
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="/assets/styles.css">
     ${structuredData}
+    <script defer src="https://stats.deutschmit.de/script.js" data-website-id="4ff07abe-2e09-47e5-8680-87d52fb48cd1"></script>
   </head>
   <body>
     ${siteHeader(activePath)}
