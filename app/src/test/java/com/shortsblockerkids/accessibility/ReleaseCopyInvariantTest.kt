@@ -85,9 +85,10 @@ class ReleaseCopyInvariantTest {
         val smokeTest = repoFile("website/scripts/smoke-test.mjs").readText()
 
         assertTrue(config.contains("lastUpdated: \"July 17, 2026\""))
+        assertTrue(config.contains("privacyLastUpdated: \"November 1, 2026\""))
         assertFalse(config.contains("lastUpdated: \"May 31, 2026\""))
         assertTrue(privacyPage.contains("Device Admin Tamper Protection"))
-        assertTrue(smokeTest.contains("Last updated: July 17, 2026"))
+        assertTrue(smokeTest.contains("Last updated: November 1, 2026"))
         assertTrue(smokeTest.contains("Device Admin Tamper Protection"))
     }
 
