@@ -5,13 +5,26 @@ import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(rootDir, "dist");
-const requiredRoutes = ["/", "/privacy", "/support", "/terms", "/impressum"];
+const requiredRoutes = ["/", "/privacy", "/support", "/terms", "/impressum",
+  "/uk", "/uk/privacy", "/uk/support", "/uk/terms", "/uk/impressum",
+  "/de", "/de/privacy", "/de/support", "/de/terms", "/de/impressum",
+];
 const requiredFiles = [
   "index.html",
   "privacy/index.html",
   "support/index.html",
   "terms/index.html",
   "impressum/index.html",
+  "uk/index.html",
+  "uk/privacy/index.html",
+  "uk/support/index.html",
+  "uk/terms/index.html",
+  "uk/impressum/index.html",
+  "de/index.html",
+  "de/privacy/index.html",
+  "de/support/index.html",
+  "de/terms/index.html",
+  "de/impressum/index.html",
   "assets/styles.css",
   "assets/site.js",
   "assets/app-icon.png",
@@ -54,9 +67,19 @@ async function assertHtmlInvariants() {
     assertIncludes(content, "https://shortsblockerkids.de", relativePath);
     assertIncludes(content, "svalerii535@gmail.com", relativePath);
     assertIncludes(content, "Valerii Serputko", relativePath);
-    assertIncludes(content, "Coming soon on Google Play", relativePath);
+    if (relativePath.startsWith("de/")) {
+      assertIncludes(content, '<html lang="de">', relativePath);
+      assertIncludes(content, "Bald bei Google Play", relativePath);
+      assertLocalizedPage(content, relativePath, "1. November 2026");
+    } else if (relativePath.startsWith("uk/")) {
+      assertIncludes(content, '<html lang="uk">', relativePath);
+      assertIncludes(content, "Незабаром у Google Play", relativePath);
+      assertLocalizedPage(content, relativePath, "1 листопада 2026");
+    } else {
+      assertIncludes(content, "Coming soon on Google Play", relativePath);
+    }
     assertIncludes(content, 'data-website-id="4ff07abe-2e09-47e5-8680-87d52fb48cd1"', relativePath);
-    if (relativePath === "impressum/index.html") {
+    if (["impressum/index.html", "de/impressum/index.html", "uk/impressum/index.html"].includes(relativePath)) {
       assertIncludes(content, "§ 5 DDG", relativePath);
       assertIncludes(content, "44319 Dortmund", relativePath);
     }
@@ -65,6 +88,25 @@ async function assertHtmlInvariants() {
         throw new Error(`Forbidden pattern ${pattern} in ${relativePath}`);
       }
     });
+  }
+}
+
+function assertLocalizedPage(content, relativePath, privacyDate) {
+  const suffix = relativePath.slice(2, -"/index.html".length);
+  for (const [lang, route] of [["en", suffix || "/"], ["uk", "/uk" + suffix], ["de", "/de" + suffix]]) {
+    assertIncludes(content, `href="${route}" hreflang="${lang}"`, relativePath);
+    const url = "https://shortsblockerkids.de" + (route === "/" ? "" : route);
+    assertIncludes(content, `hreflang="${lang}" href="${url}"`, relativePath);
+  }
+  assertIncludes(content, `hreflang="x-default" href="https://shortsblockerkids.de${suffix}"`, relativePath);
+  if (suffix === "/impressum") {
+    assertIncludes(content, "§ 18 Abs. 2 MStV", relativePath);
+  }
+  if (suffix === "/privacy") {
+    assertIncludes(content, privacyDate, relativePath);
+    assertIncludes(content, "Umami", relativePath);
+    assertIncludes(content, "stats.deutschmit.de", relativePath);
+    assertIncludes(content, "Device Admin Tamper Protection", relativePath);
   }
 }
 

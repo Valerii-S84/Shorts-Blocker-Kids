@@ -141,8 +141,33 @@ th {
   backdrop-filter: blur(12px);
 }
 
+.language-switcher {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.language-switcher a {
+  padding: 9px 6px;
+  font-weight: 700;
+}
+
+.language-switcher a[aria-current="page"],
+.language-switcher a:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:lang(de) :is(h1, h2, h3) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .header-inner {
   display: flex;
+  flex-wrap: wrap;
   min-height: 72px;
   align-items: center;
   justify-content: space-between;
@@ -884,11 +909,12 @@ details p {
 
   .header-inner {
     align-items: flex-start;
-    flex-direction: column;
+    row-gap: 6px;
     padding: 14px 0;
   }
 
   .site-nav {
+    order: 1;
     justify-content: flex-start;
     width: 100%;
     overflow-x: auto;

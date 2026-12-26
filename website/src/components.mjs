@@ -1,11 +1,50 @@
 import { installCta, siteConfig } from "./config.mjs";
 
-const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Support", href: "/support" },
-  { label: "Terms", href: "/terms" },
-];
+const languages = {
+  en: {
+    home: "Home", privacy: "Privacy", support: "Support", terms: "Terms",
+    nav: "Primary navigation", language: "Language", website: "Website",
+    publisher: "Publisher", contact: "Contact", install: "Install",
+    installNote: "Google Play is the intended production install path.",
+  },
+  uk: {
+    home: "Головна", privacy: "Конфіденційність", support: "Підтримка", terms: "Умови",
+    nav: "Основна навігація", language: "Мова", website: "Сайт",
+    publisher: "Видавець", contact: "Контакт", install: "Встановлення",
+    installNote: "Встановлення застосунку заплановано через Google Play.",
+    comingSoon: "Незабаром у Google Play",
+  },
+  de: {
+    home: "Startseite", privacy: "Datenschutz", support: "Support", terms: "Nutzungsbedingungen",
+    nav: "Hauptnavigation", language: "Sprache", website: "Website",
+    publisher: "Anbieter", contact: "Kontakt", install: "Installation",
+    installNote: "Die App wird über Google Play erhältlich sein.",
+    comingSoon: "Bald bei Google Play",
+  },
+};
+
+function localizedPath(path, lang) {
+  const base = path.replace(/^\/(uk|de)(?=\/|$)/, "") || "/";
+  if (lang === "en") return base;
+  return base === "/" ? `/${lang}` : `/${lang}${base}`;
+}
+
+function alternateLinks(path) {
+  return [...Object.keys(languages), "x-default"]
+    .map((lang) => {
+      const route = localizedPath(path, lang === "x-default" ? "en" : lang);
+      return `<link rel="alternate" hreflang="${lang}" href="${escapeHtml(pageUrl(route))}">`;
+    })
+    .join("\n    ");
+}
+
+function languageSwitcher(path, lang) {
+  const links = Object.keys(languages).map((code) => {
+    const current = lang === code ? ' aria-current="page"' : "";
+    return `<a href="${localizedPath(path, code)}" hreflang="${code}" lang="${code}"${current}>${code.toUpperCase()}</a>`;
+  });
+  return `<nav class="language-switcher" aria-label="${languages[lang].language}">${links.join(' <span aria-hidden="true">|</span> ')}</nav>`;
+}
 
 export function escapeHtml(value) {
   return String(value)
@@ -23,19 +62,21 @@ export function pageUrl(path) {
 }
 
 export function pageLayout({ title, description, path, activePath, body, jsonLd }) {
+  const lang = path.match(/^\/(uk|de)(?=\/|$)/)?.[1] ?? "en";
   const canonical = pageUrl(path);
   const pageTitle =
     title === siteConfig.appName ? title : `${title} | ${siteConfig.appName}`;
   const structuredData = jsonLd ? jsonScript(jsonLd) : "";
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(pageTitle)}</title>
     <meta name="description" content="${escapeHtml(description)}">
     <link rel="canonical" href="${escapeHtml(canonical)}">
+    ${alternateLinks(path)}
     <meta name="robots" content="index,follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="${escapeHtml(pageTitle)}">
@@ -55,70 +96,74 @@ export function pageLayout({ title, description, path, activePath, body, jsonLd 
     <script defer src="https://stats.deutschmit.de/script.js" data-website-id="4ff07abe-2e09-47e5-8680-87d52fb48cd1"></script>
   </head>
   <body>
-    ${siteHeader(activePath)}
+    ${siteHeader(activePath, lang)}
     <main>
       ${body}
     </main>
-    ${siteFooter()}
+    ${siteFooter(lang)}
     <script src="/assets/site.js" defer></script>
   </body>
 </html>
 `;
 }
 
-export function siteHeader(activePath) {
-  const links = navItems
-    .map((item) => {
-      const isActive = item.href === activePath;
-      return `<a href="${item.href}" ${isActive ? 'aria-current="page"' : ""}>${item.label}</a>`;
+export function siteHeader(activePath, lang = "en") {
+  const labels = languages[lang];
+  const links = ["home", "privacy", "support", "terms"]
+    .map((key) => {
+      const href = localizedPath(key === "home" ? "/" : `/${key}`, lang);
+      const current = href === activePath ? ' aria-current="page"' : "";
+      return `<a href="${href}"${current}>${labels[key]}</a>`;
     })
     .join("");
 
   return `<header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="${escapeHtml(siteConfig.appName)} home">
+    <a class="brand" href="${localizedPath("/", lang)}" aria-label="${escapeHtml(siteConfig.appName)} ${labels.home}">
       <img src="/assets/app-icon.png" alt="" width="40" height="40">
       <span>${escapeHtml(siteConfig.appName)}</span>
     </a>
-    <nav class="site-nav" aria-label="Primary navigation">
+    <nav class="site-nav" aria-label="${labels.nav}">
       ${links}
     </nav>
+    ${languageSwitcher(activePath, lang)}
   </div>
 </header>`;
 }
 
-export function siteFooter() {
+export function siteFooter(lang = "en") {
+  const labels = languages[lang];
   return `<footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <a class="brand footer-brand" href="/" aria-label="${escapeHtml(siteConfig.appName)} home">
+      <a class="brand footer-brand" href="${localizedPath("/", lang)}" aria-label="${escapeHtml(siteConfig.appName)} ${labels.home}">
         <img src="/assets/app-icon.png" alt="" width="36" height="36">
         <span>${escapeHtml(siteConfig.appName)}</span>
       </a>
-      <p class="muted">Publisher: ${escapeHtml(siteConfig.publisher)}</p>
-      <p class="muted">Contact: <a href="mailto:${escapeHtml(siteConfig.contactEmail)}">${escapeHtml(siteConfig.contactEmail)}</a></p>
+      <p class="muted">${labels.publisher}: ${escapeHtml(siteConfig.publisher)}</p>
+      <p class="muted">${labels.contact}: <a href="mailto:${escapeHtml(siteConfig.contactEmail)}">${escapeHtml(siteConfig.contactEmail)}</a></p>
     </div>
     <div>
-      <h2>Website</h2>
-      <a href="/privacy">Privacy</a>
-      <a href="/support">Support</a>
-      <a href="/terms">Terms</a>
-      <a href="/impressum">Impressum</a>
+      <h2>${labels.website}</h2>
+      <a href="${localizedPath("/privacy", lang)}">${labels.privacy}</a>
+      <a href="${localizedPath("/support", lang)}">${labels.support}</a>
+      <a href="${localizedPath("/terms", lang)}">${labels.terms}</a>
+      <a href="${localizedPath("/impressum", lang)}">Impressum</a>
     </div>
     <div>
-      <h2>Install</h2>
-      ${primaryCta("footer")}
-      <p class="muted small">Google Play is the intended production install path.</p>
+      <h2>${labels.install}</h2>
+      ${primaryCta("footer", lang)}
+      <p class="muted small">${labels.installNote}</p>
     </div>
   </div>
 </footer>`;
 }
 
-export function primaryCta(context = "main") {
+export function primaryCta(context = "main", lang = "en") {
   const cta = installCta();
   const className = context === "footer" ? "button button-secondary" : "button button-primary";
   if (cta.disabled) {
-    return `<span class="${className} is-disabled" aria-disabled="true">${escapeHtml(cta.label)}</span>`;
+    return `<span class="${className} is-disabled" aria-disabled="true">${escapeHtml(languages[lang].comingSoon ?? cta.label)}</span>`;
   }
   return `<a class="${className}" href="${escapeHtml(cta.href)}" rel="noopener">${escapeHtml(cta.label)}</a>`;
 }
@@ -135,7 +180,7 @@ export function statusBadge(text) {
   return `<span class="status-badge">${escapeHtml(text)}</span>`;
 }
 
-export function appStructuredData() {
+export function appStructuredData(lang = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -146,17 +191,17 @@ export function appStructuredData() {
       "@type": "Person",
       name: siteConfig.publisher,
     },
-    url: siteConfig.canonicalDomain,
-    privacyPolicy: `${siteConfig.canonicalDomain}/privacy`,
+    url: pageUrl(localizedPath("/", lang)),
+    privacyPolicy: pageUrl(localizedPath("/privacy", lang)),
   };
 }
 
-export function organizationStructuredData() {
+export function organizationStructuredData(lang = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.publisher,
-    url: siteConfig.canonicalDomain,
+    url: pageUrl(localizedPath("/", lang)),
     email: siteConfig.contactEmail,
   };
 }
