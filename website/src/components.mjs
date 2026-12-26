@@ -103,6 +103,7 @@ export function siteFooter() {
       <a href="/privacy">Privacy</a>
       <a href="/support">Support</a>
       <a href="/terms">Terms</a>
+      <a href="/impressum">Impressum</a>
     </div>
     <div>
       <h2>Install</h2>

@@ -5,12 +5,13 @@ import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(rootDir, "dist");
-const requiredRoutes = ["/", "/privacy", "/support", "/terms"];
+const requiredRoutes = ["/", "/privacy", "/support", "/terms", "/impressum"];
 const requiredFiles = [
   "index.html",
   "privacy/index.html",
   "support/index.html",
   "terms/index.html",
+  "impressum/index.html",
   "assets/styles.css",
   "assets/site.js",
   "assets/app-icon.png",
@@ -55,6 +56,10 @@ async function assertHtmlInvariants() {
     assertIncludes(content, "Valerii Serputko", relativePath);
     assertIncludes(content, "Coming soon on Google Play", relativePath);
     assertIncludes(content, 'data-website-id="4ff07abe-2e09-47e5-8680-87d52fb48cd1"', relativePath);
+    if (relativePath === "impressum/index.html") {
+      assertIncludes(content, "§ 5 DDG", relativePath);
+      assertIncludes(content, "44319 Dortmund", relativePath);
+    }
     forbiddenPatterns.forEach((pattern) => {
       if (pattern.test(content)) {
         throw new Error(`Forbidden pattern ${pattern} in ${relativePath}`);

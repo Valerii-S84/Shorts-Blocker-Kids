@@ -2,6 +2,7 @@ import { renderHomePage } from "./home.mjs";
 import { renderPrivacyPage } from "./privacy.mjs";
 import { renderSupportPage } from "./support.mjs";
 import { renderTermsPage } from "./terms.mjs";
+import { renderImpressumPage } from "./impressum.mjs";
 
 export const pages = [
   {
@@ -23,5 +24,10 @@ export const pages = [
     route: "/terms",
     outputPath: "terms/index.html",
     render: renderTermsPage,
+  },
+  {
+    route: "/impressum",
+    outputPath: "impressum/index.html",
+    render: renderImpressumPage,
   },
 ];
