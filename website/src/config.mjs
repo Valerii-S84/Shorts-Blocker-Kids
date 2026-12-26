@@ -2,7 +2,7 @@ export const siteConfig = {
   appName: "Shorts Blocker Kids",
   canonicalDomain: "https://shortsblockerkids.de",
   publisher: "Valerii Serputko",
-  contactEmail: "svalerii535@gmail.com",
+  contactEmail: "support@shortsblockerkids.de",
   lastUpdated: "July 17, 2026",
   privacyLastUpdated: "November 1, 2026",
   playStoreUrl: "",

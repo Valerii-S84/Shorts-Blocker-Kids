@@ -8,7 +8,7 @@ Public website: https://shortsblockerkids.de
 Privacy: https://shortsblockerkids.de/privacy
 Support: https://shortsblockerkids.de/support
 Publisher: Valerii Serputko
-Contact: svalerii535@gmail.com
+Contact: support@shortsblockerkids.de
 
 ## Components And Product
 

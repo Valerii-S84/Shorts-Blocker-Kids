@@ -38,7 +38,7 @@ Public website URL: https://shortsblockerkids.de
 Privacy Policy URL: https://shortsblockerkids.de/privacy
 Support URL: https://shortsblockerkids.de/support
 Publisher / developer name: Valerii Serputko
-Public contact email: svalerii535@gmail.com
+Public contact email: support@shortsblockerkids.de
 ```
 
 Current behavior to keep consistent across every Play Console answer:
@@ -155,7 +155,7 @@ optional Device Admin tamper protection and Google Play Billing integration.
 
 ## Privacy Policy
 
-Current privacy text: [Privacy Draft](SHORTS_BLOCKER_PRIVACY_POLICY_DRAFT.md); website source website/src/pages/privacy.mjs. Canonical https://shortsblockerkids.de/privacy and https://shortsblockerkids.de/support. Publisher Valerii Serputko, contact svalerii535@gmail.com. [Website README](../website/README.md) owns hosting instructions; [Deployment Evidence](SHORTS_BLOCKER_PRODUCTION_DEPLOYMENT_2026-05-31.md) contains dated observations, not a fresh live check.
+Current privacy text: [Privacy Draft](SHORTS_BLOCKER_PRIVACY_POLICY_DRAFT.md); website source website/src/pages/privacy.mjs. Canonical https://shortsblockerkids.de/privacy and https://shortsblockerkids.de/support. Publisher Valerii Serputko, contact support@shortsblockerkids.de. [Website README](../website/README.md) owns hosting instructions; [Deployment Evidence](SHORTS_BLOCKER_PRODUCTION_DEPLOYMENT_2026-05-31.md) contains dated observations, not a fresh live check.
 
 ## Data Safety Draft Answers
 
@@ -272,7 +272,7 @@ Tester setup instructions:
 4. Install from Google Play only; do not sideload for Billing tests.
 5. If testing subscription flows, confirm the tester account is also in Play
    Console license testing.
-6. Send feedback to svalerii535@gmail.com with device model, Android version,
+6. Send feedback to support@shortsblockerkids.de with device model, Android version,
    app version, scenario ID, and screenshots/video where useful.
 ```
 

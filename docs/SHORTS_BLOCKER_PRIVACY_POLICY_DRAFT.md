@@ -12,7 +12,7 @@ Website source: `website/src/pages/privacy.mjs`
 Public website: https://shortsblockerkids.de
 Privacy Policy URL: https://shortsblockerkids.de/privacy
 Support URL: https://shortsblockerkids.de/support
-Support/privacy contact: svalerii535@gmail.com
+Support/privacy contact: support@shortsblockerkids.de
 Developer / publisher: Valerii Serputko
 
 ## Overview
@@ -110,9 +110,9 @@ maintain support history.
 
 ## Contact
 
-Privacy contact: svalerii535@gmail.com
+Privacy contact: support@shortsblockerkids.de
 
-Support contact: svalerii535@gmail.com
+Support contact: support@shortsblockerkids.de
 
 Developer / publisher: Valerii Serputko
 

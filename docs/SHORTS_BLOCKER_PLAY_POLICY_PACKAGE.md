@@ -195,7 +195,7 @@ forms, or any non-billing app network flow is added.
 
 ## Privacy Policy Draft
 
-Use [Privacy Draft](SHORTS_BLOCKER_PRIVACY_POLICY_DRAFT.md), aligned with website/src/pages/privacy.mjs. Canonical publication: https://shortsblockerkids.de/privacy; support: https://shortsblockerkids.de/support. Publisher Valerii Serputko; privacy/support contact svalerii535@gmail.com. Public availability and the exact uploaded-artifact/SDK disclosures require a fresh check. [Website README](../website/README.md) owns deployment steps.
+Use [Privacy Draft](SHORTS_BLOCKER_PRIVACY_POLICY_DRAFT.md), aligned with website/src/pages/privacy.mjs. Canonical publication: https://shortsblockerkids.de/privacy; support: https://shortsblockerkids.de/support. Publisher Valerii Serputko; privacy/support contact support@shortsblockerkids.de. Public availability and the exact uploaded-artifact/SDK disclosures require a fresh check. [Website README](../website/README.md) owns deployment steps.
 
 ## Store Listing Draft
 
@@ -209,7 +209,7 @@ Use [Console Package — App Access](SHORTS_BLOCKER_PLAY_CONSOLE_PREPARATION_PAC
 
 - Submit the verified `https://shortsblockerkids.de/privacy` URL in Play
   Console.
-- Use the same public privacy/support contact: `svalerii535@gmail.com`.
+- Use the same public privacy/support contact: `support@shortsblockerkids.de`.
 - Play Console developer / publisher name for the current personal developer
   release: `Valerii Serputko`.
 - Play Console Data Safety form submission.

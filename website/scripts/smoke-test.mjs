@@ -65,7 +65,7 @@ async function assertHtmlInvariants() {
   for (const relativePath of htmlFiles) {
     const content = await fs.readFile(path.join(distDir, relativePath), "utf8");
     assertIncludes(content, "https://shortsblockerkids.de", relativePath);
-    assertIncludes(content, "svalerii535@gmail.com", relativePath);
+    assertIncludes(content, "support@shortsblockerkids.de", relativePath);
     assertIncludes(content, "Valerii Serputko", relativePath);
     if (relativePath.startsWith("de/")) {
       assertIncludes(content, '<html lang="de">', relativePath);

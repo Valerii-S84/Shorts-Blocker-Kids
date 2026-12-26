@@ -128,7 +128,7 @@ class ReleaseCopyInvariantTest {
         val playPolicyPackage = repoFile("docs/SHORTS_BLOCKER_PLAY_POLICY_PACKAGE.md").readText()
 
         listOf(privacyPolicy, playPolicyPackage).forEach { text ->
-            assertTrue(text.contains("svalerii535@gmail.com"))
+            assertTrue(text.contains("support@shortsblockerkids.de"))
             assertTrue(text.contains("Valerii Serputko"))
             assertFalse(text.contains("TODO before submission"))
             assertFalse(text.contains("add the public privacy contact"))
@@ -159,7 +159,7 @@ class ReleaseCopyInvariantTest {
         assertTrue(combinedDocs.contains("https://shortsblockerkids.de/privacy"))
         assertTrue(combinedDocs.contains("https://shortsblockerkids.de/support"))
         assertTrue(combinedDocs.contains("Valerii Serputko"))
-        assertTrue(combinedDocs.contains("svalerii535@gmail.com"))
+        assertTrue(combinedDocs.contains("support@shortsblockerkids.de"))
     }
 
     @Test

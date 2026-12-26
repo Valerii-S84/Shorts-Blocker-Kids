@@ -22,7 +22,7 @@ internal test runbook stay aligned.
 
 ## App Artifact To Upload
 
-Use [AAB Readiness](SHORTS_BLOCKER_AAB_RELEASE_READINESS.md) for source commit, fresh signed AAB/version/hash and Play acceptance. Package com.shortsblockerkids; current source versionName 0.1.0, versionCode 1. No artifact/upload is verified here. Canonical Privacy: https://shortsblockerkids.de/privacy; Support: https://shortsblockerkids.de/support; Publisher Valerii Serputko, svalerii535@gmail.com.
+Use [AAB Readiness](SHORTS_BLOCKER_AAB_RELEASE_READINESS.md) for source commit, fresh signed AAB/version/hash and Play acceptance. Package com.shortsblockerkids; current source versionName 1.0.0, versionCode 1. No artifact/upload is verified here. Canonical Privacy: https://shortsblockerkids.de/privacy; Support: https://shortsblockerkids.de/support; Publisher Valerii Serputko, support@shortsblockerkids.de.
 
 ## Subscription Product
 
