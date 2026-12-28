@@ -17,8 +17,9 @@ export function renderImpressumPage() {
   <div class="container narrow legal-copy">
     <h2>Відомості згідно з § 5 DDG</h2>
     <p>Valerii Serputko<br>
-      Gudrunstraße 134<br>
-      44319 Dortmund<br>
+      c/o Autorenglück #78304<br>
+      Albert-Einstein-Straße 47<br>
+      02977 Hoyerswerda<br>
       Deutschland</p>
 
     <h2>Контакти</h2>
@@ -26,8 +27,9 @@ export function renderImpressumPage() {
 
     <h2>Особа, відповідальна за зміст згідно з § 18 Abs. 2 MStV</h2>
     <p>Valerii Serputko<br>
-      Gudrunstraße 134<br>
-      44319 Dortmund</p>
+      c/o Autorenglück #78304<br>
+      Albert-Einstein-Straße 47<br>
+      02977 Hoyerswerda</p>
   </div>
 </section>`;
 

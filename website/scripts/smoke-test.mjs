@@ -81,7 +81,8 @@ async function assertHtmlInvariants() {
     assertIncludes(content, 'data-website-id="4ff07abe-2e09-47e5-8680-87d52fb48cd1"', relativePath);
     if (["impressum/index.html", "de/impressum/index.html", "uk/impressum/index.html"].includes(relativePath)) {
       assertIncludes(content, "§ 5 DDG", relativePath);
-      assertIncludes(content, "44319 Dortmund", relativePath);
+      assertIncludes(content, "c/o Autorenglück #78304", relativePath);
+      assertIncludes(content, "02977 Hoyerswerda", relativePath);
     }
     forbiddenPatterns.forEach((pattern) => {
       if (pattern.test(content)) {
